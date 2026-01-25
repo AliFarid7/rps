@@ -57,9 +57,11 @@ const scissorsButton = document.createElement("button");
 const resultsDiv = document.createElement("div");
 const scoreDiv = document.createElement("div");
 const finalResultDiv = document.createElement("div");
+const restartGameButton = document.createElement("button");
 rockButton.textContent = "Rock";
 paperButton.textContent = "Paper";
 scissorsButton.textContent = "Scissors";
+restartGameButton.textContent = "Restart game";
 const mybuttonsContainer = document.querySelector("div");
 
 let roundsPlayed = 0;
@@ -70,8 +72,8 @@ rockButton.addEventListener("click", () =>{
     playRound(humanSelection, computerSelection);
     scoreDiv.textContent = `The current score is Player: ${humanScore} - Computer: ${computerScore}`;
     roundsPlayed++;
-    if (roundsPlayed <= 5) {
-    finalResultDiv.textContent = `Round ${roundsPlayed} of 5`;
+    if (humanScore < 5 && computerScore < 5) {
+    finalResultDiv.textContent = `Round ${roundsPlayed}`;
 } else {
     finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
@@ -86,8 +88,8 @@ paperButton.addEventListener("click", () =>{
     playRound(humanSelection, computerSelection);
     scoreDiv.textContent = `The current score is Player: ${humanScore} - Computer: ${computerScore}`;
     roundsPlayed++;
-    if (roundsPlayed <= 5) {
-    finalResultDiv.textContent = `Round ${roundsPlayed} of 5`;
+    if (humanScore < 5 && computerScore < 5) {
+    finalResultDiv.textContent = `Round ${roundsPlayed}`;
 } else {
     finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
@@ -102,8 +104,8 @@ scissorsButton.addEventListener("click", () =>{
     playRound(humanSelection, computerSelection);
     scoreDiv.textContent = `The current score is Player: ${humanScore} - Computer: ${computerScore}`;
     roundsPlayed++;
-    if (roundsPlayed <= 5) {
-    finalResultDiv.textContent = `Round ${roundsPlayed} of 5`;
+    if (humanScore < 5 && computerScore < 5) {
+    finalResultDiv.textContent = `Round ${roundsPlayed}`;
 } else {
     finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
@@ -112,12 +114,22 @@ scissorsButton.addEventListener("click", () =>{
 }
 });
 
+restartGameButton.addEventListener("click", () =>{
+    humanScore = 0;
+    computerScore = 0;
+    roundsPlayed = 0;
+    rockButton.disabled = false;
+    paperButton.disabled = false;
+    scissorsButton.disabled = false;
+})
+
 mybuttonsContainer.appendChild(rockButton);
 mybuttonsContainer.appendChild(paperButton);
 mybuttonsContainer.appendChild(scissorsButton);
 mybuttonsContainer.appendChild(resultsDiv);
 mybuttonsContainer.appendChild(scoreDiv);
 mybuttonsContainer.appendChild(finalResultDiv);
+mybuttonsContainer.appendChild(restartGameButton);
 }
 playGame();
 
