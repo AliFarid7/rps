@@ -74,8 +74,14 @@ rockButton.addEventListener("click", () =>{
     roundsPlayed++;
     if (humanScore < 5 && computerScore < 5) {
     finalResultDiv.textContent = `Round ${roundsPlayed}`;
-} else {
-    finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+}  else if (humanScore >= 5 && computerScore < 5){
+    finalResultDiv.textContent = `Game Over! You Win! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+    rockButton.disabled = true;
+    paperButton.disabled = true;
+    scissorsButton.disabled = true;
+}
+else if(humanScore < 5 && computerScore >= 5){
+    finalResultDiv.textContent = `Game Over! You Lose! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
     paperButton.disabled = true;
     scissorsButton.disabled = true;
@@ -90,8 +96,14 @@ paperButton.addEventListener("click", () =>{
     roundsPlayed++;
     if (humanScore < 5 && computerScore < 5) {
     finalResultDiv.textContent = `Round ${roundsPlayed}`;
-} else {
-    finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+}  else if (humanScore >= 5 && computerScore < 5){
+    finalResultDiv.textContent = `Game Over! You Win! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+    rockButton.disabled = true;
+    paperButton.disabled = true;
+    scissorsButton.disabled = true;
+}
+else if(humanScore < 5 && computerScore >= 5){
+    finalResultDiv.textContent = `Game Over! You Lose! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
     paperButton.disabled = true;
     scissorsButton.disabled = true;
@@ -106,8 +118,14 @@ scissorsButton.addEventListener("click", () =>{
     roundsPlayed++;
     if (humanScore < 5 && computerScore < 5) {
     finalResultDiv.textContent = `Round ${roundsPlayed}`;
-} else {
-    finalResultDiv.textContent = `Game Over! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+} else if (humanScore >= 5 && computerScore < 5){
+    finalResultDiv.textContent = `Game Over! You Win! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
+    rockButton.disabled = true;
+    paperButton.disabled = true;
+    scissorsButton.disabled = true;
+}
+else if(humanScore < 5 && computerScore >= 5){
+    finalResultDiv.textContent = `Game Over! You Lose! Final Score: Player: ${humanScore} - Computer: ${computerScore} `;
     rockButton.disabled = true;
     paperButton.disabled = true;
     scissorsButton.disabled = true;
