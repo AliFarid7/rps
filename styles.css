@@ -1,0 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto,'Times New Roman', Times, serif;
+    color: #F9FAF8;
+    background-color: #83543D;
+    font-size: 24px;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+.button-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px
+;}
+
+h2{
+    margin-bottom: 40px;
+}
+
+.game-button{
+    border: 0;
+    font-size: 40px;
+}
+
+.restart-button{
+    border: 0;
+}

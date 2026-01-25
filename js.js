@@ -23,27 +23,27 @@ function playRound(humanChoice, computerChoice){
         resultsDiv.textContent =("It's a tie");
     }
     else if(humanChoice == "rock" && computerChoice == "paper"){
-        resultsDiv.textContent =("You lose! Paper beats Rock");
+        resultsDiv.textContent =(`Computer picked 📄 You lose! 📄 beats 🪨`);
         computerScore++; 
     }
     else if(humanChoice == "rock" && computerChoice == "scissors"){
-        resultsDiv.textContent =("You win! rock beats scissors");
+        resultsDiv.textContent =("Computer picked ✂️ You win! 🪨 beats ✂️");
         humanScore++;
     }
     else if(humanChoice == "paper" && computerChoice == "rock"){
-        resultsDiv.textContent =("You win! paper beats rock");
+        resultsDiv.textContent =("Computer picked 🪨 You win! 📄 beats 🪨");
         humanScore++;
     }
     else if(humanChoice == "paper" && computerChoice == "scissors"){
-        resultsDiv.textContent =("You lose! scissors beats paper");
+        resultsDiv.textContent =("Computer picked ✂️ You lose! ✂️ beats 📄");
         computerScore++;
     }
     else if(humanChoice == "scissors" && computerChoice == "rock"){
-        resultsDiv.textContent =("You lose! rock beats scissors");
+        resultsDiv.textContent =("Computer picked 🪨 You lose! 🪨 beats ✂️");
         computerScore++;
     }
     else if(humanChoice == "scissors" && computerChoice == "paper"){
-        resultsDiv.textContent =("You win! scissors beats paper");
+        resultsDiv.textContent =("Computer picked 📄 You win! ✂️ beats 📄");
         humanScore++;
     }
 }
@@ -58,11 +58,12 @@ const resultsDiv = document.createElement("div");
 const scoreDiv = document.createElement("div");
 const finalResultDiv = document.createElement("div");
 const restartGameButton = document.createElement("button");
-rockButton.textContent = "Rock";
-paperButton.textContent = "Paper";
-scissorsButton.textContent = "Scissors";
-restartGameButton.textContent = "Restart game";
-const mybuttonsContainer = document.querySelector("div");
+rockButton.textContent = "🪨";
+paperButton.textContent = "📄";
+scissorsButton.textContent = "✂️";
+restartGameButton.textContent = "🔄 Restart game";
+const myContainer = document.querySelector(".container");
+const myButtonsContainer = document.querySelector(".button-container");
 
 let roundsPlayed = 0;
 
@@ -139,15 +140,22 @@ restartGameButton.addEventListener("click", () =>{
     rockButton.disabled = false;
     paperButton.disabled = false;
     scissorsButton.disabled = false;
+    resultsDiv.textContent = " ";
+    scoreDiv.textContent = "The current score is Player: 0 - Computer: 0";
+    finalResultDiv.textContent = "Round 0";
 })
 
-mybuttonsContainer.appendChild(rockButton);
-mybuttonsContainer.appendChild(paperButton);
-mybuttonsContainer.appendChild(scissorsButton);
-mybuttonsContainer.appendChild(resultsDiv);
-mybuttonsContainer.appendChild(scoreDiv);
-mybuttonsContainer.appendChild(finalResultDiv);
-mybuttonsContainer.appendChild(restartGameButton);
+myButtonsContainer.appendChild(rockButton);
+myButtonsContainer.appendChild(paperButton);
+myButtonsContainer.appendChild(scissorsButton);
+myContainer.appendChild(resultsDiv);
+myContainer.appendChild(scoreDiv);
+myContainer.appendChild(finalResultDiv);
+myContainer.appendChild(restartGameButton);
+rockButton.classList.add("game-button");
+paperButton.classList.add("game-button");
+scissorsButton.classList.add("game-button");
+restartGameButton.classList.add("restart-button");
 }
 playGame();
 
